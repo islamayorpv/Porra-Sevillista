@@ -622,35 +622,42 @@
           <h2>⚙️ Panel de Administración</h2>
           <p class="muted" style="margin-bottom:12px;">Crea o edita jornadas, introduce los marcadores reales y gestiona los correos autorizados.</p>
 
-          <h3>1. Nueva / Editar Jornada</h3>
+          <h3 id="adm-form-title">1. Nueva Jornada</h3>
+          <input type="hidden" id="adm-edit-id" value="" />
           <div class="form-grid">
-            <div class="form-group">
-              <label>Nombre (ej: Jornada 17)</label>
-              <input id="adm-nombre" placeholder="Jornada 17" />
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Nombre (ej: Jornada 18) *</label>
+              <input id="adm-nombre" placeholder="Jornada 18" />
             </div>
             <div class="form-group">
-              <label>Fecha/hora cierre (opcional)</label>
-              <input id="adm-cierre" type="datetime-local" />
-            </div>
-            <div class="form-group">
-              <label>Local P1 (Sevilla FC)</label>
+              <label>Local P1 (Sevilla FC) *</label>
               <input id="adm-p1l" placeholder="Sevilla FC" />
             </div>
             <div class="form-group">
-              <label>Visitante P1</label>
+              <label>Visitante P1 *</label>
               <input id="adm-p1v" placeholder="Rival" />
             </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Fecha y hora Partido 1 *</label>
+              <input id="adm-p1-fecha" type="datetime-local" />
+            </div>
             <div class="form-group">
-              <label>Local P2 (Betis / Comodín)</label>
+              <label>Local P2 (Betis / Comodín) *</label>
               <input id="adm-p2l" placeholder="Real Betis" />
             </div>
             <div class="form-group">
-              <label>Visitante P2</label>
+              <label>Visitante P2 *</label>
               <input id="adm-p2v" placeholder="Rival" />
             </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Fecha y hora Partido 2 *</label>
+              <input id="adm-p2-fecha" type="datetime-local" />
+            </div>
           </div>
+          <p class="muted" style="margin-bottom:8px;">Las apuestas se cerrarán automáticamente a la hora del partido que empiece primero.</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button id="btn-crear-jornada" class="btn btn-sm">Crear Jornada Abierta</button>
+            <button id="btn-cancelar-edicion" class="btn btn-sm btn-secondary hidden">Cancelar edición</button>
           </div>
 
           <h3 style="margin-top:18px;">2. Jornadas Existentes</h3>
@@ -1325,30 +1332,63 @@
     }
 
     // --- ADMIN ---
+    function resetAdminForm() {
+      el("adm-edit-id").value = "";
+      el("adm-nombre").value = "";
+      el("adm-p1l").value = "";
+      el("adm-p1v").value = "";
+      el("adm-p1-fecha").value = "";
+      el("adm-p2l").value = "";
+      el("adm-p2v").value = "";
+      el("adm-p2-fecha").value = "";
+      el("adm-form-title").textContent = "1. Nueva Jornada";
+      el("btn-crear-jornada").textContent = "Crear Jornada Abierta";
+      el("btn-cancelar-edicion").classList.add("hidden");
+    }
+
+    el("btn-cancelar-edicion").addEventListener("click", resetAdminForm);
+
     el("btn-crear-jornada").addEventListener("click", async () => {
+      const editId = el("adm-edit-id").value;
       const nombre = el("adm-nombre").value.trim();
-      const p1Local = el("adm-p1l").value.trim() || "Sevilla FC";
+      const p1Local = el("adm-p1l").value.trim();
       const p1Visitante = el("adm-p1v").value.trim();
-      const p2Local = el("adm-p2l").value.trim() || "Real Betis";
+      const p1Fecha = el("adm-p1-fecha").value;
+      const p2Local = el("adm-p2l").value.trim();
       const p2Visitante = el("adm-p2v").value.trim();
-      if (!nombre || !p1Visitante || !p2Visitante) {
-        alert("Completa el nombre de la jornada y los rivales.");
+      const p2Fecha = el("adm-p2-fecha").value;
+
+      if (!nombre || !p1Local || !p1Visitante || !p2Local || !p2Visitante || !p1Fecha || !p2Fecha) {
+        alert("Todos los campos (equipos y fechas/horas de ambos partidos) son obligatorios.");
         return;
       }
-      await addDoc(collection(db, "jornadas"), {
+
+      // El cierre automático es la hora del partido que empiece primero
+      const cierre = p1Fecha <= p2Fecha ? p1Fecha : p2Fecha;
+
+      const payload = {
         nombre,
         p1Local,
         p1Visitante,
+        p1Fecha,
         p2Local,
         p2Visitante,
-        cierre: el("adm-cierre").value || "",
-        cerrada: false,
-        createdAt: serverTimestamp()
-      });
-      el("adm-nombre").value = "";
-      el("adm-p1v").value = "";
-      el("adm-p2v").value = "";
-      alert("Jornada creada y abierta.");
+        p2Fecha,
+        cierre
+      };
+
+      if (editId) {
+        await updateDoc(doc(db, "jornadas", editId), payload);
+        alert("Jornada actualizada correctamente.");
+      } else {
+        await addDoc(collection(db, "jornadas"), {
+          ...payload,
+          cerrada: false,
+          createdAt: serverTimestamp()
+        });
+        alert("Jornada creada y abierta.");
+      }
+      resetAdminForm();
     });
 
     el("btn-guardar-autorizados").addEventListener("click", async () => {
@@ -1359,6 +1399,13 @@
       alert(`Lista guardada (${unique.length} socios autorizados).`);
     });
 
+    function fmtFechaCorta(iso) {
+      if (!iso) return "";
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleString("es-ES", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    }
+
     function renderAdminJornadas() {
       const box = el("adm-jornadas-list");
       if (!jornadasList.length) {
@@ -1367,9 +1414,12 @@
       }
       box.innerHTML = jornadasList.map((j) => `
         <div style="border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:8px; font-size:0.84rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
             <strong>${j.nombre} (${j.p1Local} vs ${j.p1Visitante} | ${j.p2Local} vs ${j.p2Visitante})</strong>
             <span class="status-badge ${j.cerrada ? "status-closed" : "status-open"}">${j.cerrada ? "Cerrada" : "Abierta"}</span>
+          </div>
+          <div class="muted" style="font-size:0.76rem; margin-bottom:6px;">
+            ${j.p1Fecha ? `P1: ${fmtFechaCorta(j.p1Fecha)}` : ""} ${j.p2Fecha ? `· P2: ${fmtFechaCorta(j.p2Fecha)}` : ""} ${j.cierre ? `· <strong>Cierre: ${fmtFechaCorta(j.cierre)}</strong>` : ""}
           </div>
           <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
             <input type="number" min="0" style="width:46px; padding:4px;" id="r1l-${j.id}" placeholder="L1" value="${j.resP1L ?? ""}" />
@@ -1378,10 +1428,31 @@
             <input type="number" min="0" style="width:46px; padding:4px;" id="r2l-${j.id}" placeholder="L2" value="${j.resP2L ?? ""}" />
             <input type="number" min="0" style="width:46px; padding:4px;" id="r2v-${j.id}" placeholder="V2" value="${j.resP2V ?? ""}" />
             <button class="btn btn-sm" data-save-res="${j.id}">Guardar y Cerrar</button>
+            <button class="btn btn-sm btn-outline" data-edit-j="${j.id}">✏️ Editar</button>
             <button class="btn btn-sm btn-secondary" data-toggle-j="${j.id}">${j.cerrada ? "Reabrir" : "Cerrar"}</button>
           </div>
         </div>
       `).join("");
+
+      box.querySelectorAll("[data-edit-j]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.editJ;
+          const j = jornadasList.find((x) => x.id === id);
+          if (!j) return;
+          el("adm-edit-id").value = j.id;
+          el("adm-nombre").value = j.nombre || "";
+          el("adm-p1l").value = j.p1Local || "";
+          el("adm-p1v").value = j.p1Visitante || "";
+          el("adm-p1-fecha").value = j.p1Fecha || j.cierre || "";
+          el("adm-p2l").value = j.p2Local || "";
+          el("adm-p2v").value = j.p2Visitante || "";
+          el("adm-p2-fecha").value = j.p2Fecha || j.cierre || "";
+          el("adm-form-title").textContent = `1. Editando: ${j.nombre}`;
+          el("btn-crear-jornada").textContent = "Guardar Cambios";
+          el("btn-cancelar-edicion").classList.remove("hidden");
+          el("adm-form-title").scrollIntoView({ behavior: "smooth" });
+        });
+      });
 
       box.querySelectorAll("[data-save-res]").forEach((btn) => {
         btn.addEventListener("click", async () => {
