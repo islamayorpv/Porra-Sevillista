@@ -668,6 +668,19 @@
             <textarea id="adm-autorizados" rows="6" placeholder="correo1@gmail.com&#10;correo2@gmail.com"></textarea>
           </div>
           <button id="btn-guardar-autorizados" class="btn btn-sm btn-secondary" style="margin-top:6px;">Guardar Lista de Autorizados</button>
+
+          <h3 style="margin-top:18px;">4. Temporada</h3>
+          <p class="muted" style="margin-bottom:6px;">Cambia el nombre de la temporada que aparece en la cabecera (actualmente 2026/2027).</p>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <input id="adm-temporada" placeholder="Ej: 2026/2027" style="flex:1; min-width:160px; padding:8px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:0.86rem;" />
+            <button id="btn-guardar-temporada" class="btn btn-sm btn-outline">Guardar Temporada</button>
+          </div>
+
+          <h3 style="margin-top:18px; color:var(--red);">5. Zona de Peligro (Poner todo a 0)</h3>
+          <div class="alert alert-error" style="margin-bottom:8px;">
+            Al reiniciar se borrarán <strong>todas las jornadas, apuestas y comentarios</strong> para empezar de cero (ideal al terminar las pruebas o al cambiar de temporada). Los socios autorizados y los administradores se mantienen intactos.
+          </div>
+          <button id="btn-reiniciar-todo" class="btn btn-sm btn-danger">🗑️ Reiniciar todo a 0</button>
         </div>
       </section>
     </main>
@@ -883,10 +896,19 @@
 
       const email = normEmail(user.email);
       try {
-        const [admSnap, autSnap] = await Promise.all([
+        const [admSnap, autSnap, tempSnap] = await Promise.all([
           getDoc(doc(db, "config", "admins")),
-          getDoc(doc(db, "config", "autorizados"))
+          getDoc(doc(db, "config", "autorizados")),
+          getDoc(doc(db, "config", "temporada"))
         ]);
+
+        if (tempSnap.exists() && tempSnap.data().nombre) {
+          const tempNombre = tempSnap.data().nombre;
+          el("season-subtitle").textContent = `Temporada ${tempNombre}`;
+          if (el("adm-temporada")) el("adm-temporada").value = tempNombre;
+        } else if (el("adm-temporada")) {
+          el("adm-temporada").value = "2026/2027";
+        }
 
         adminEmails = admSnap.exists() ? (admSnap.data().emails || []).map(normEmail) : [];
         if (!adminEmails.includes(ADMIN_MASTER_EMAIL)) adminEmails.push(ADMIN_MASTER_EMAIL);
@@ -1397,6 +1419,47 @@
       await setDoc(doc(db, "config", "autorizados"), { emails: unique }, { merge: true });
       authorizedEmails = unique;
       alert(`Lista guardada (${unique.length} socios autorizados).`);
+    });
+
+    el("btn-guardar-temporada").addEventListener("click", async () => {
+      const nombre = el("adm-temporada").value.trim();
+      if (!nombre) {
+        alert("Escribe el nombre de la temporada (ej: 2026/2027).");
+        return;
+      }
+      await setDoc(doc(db, "config", "temporada"), { nombre }, { merge: true });
+      el("season-subtitle").textContent = `Temporada ${nombre}`;
+      alert(`Temporada actualizada a: ${nombre}`);
+    });
+
+    el("btn-reiniciar-todo").addEventListener("click", async () => {
+      const ok1 = confirm("⚠️ ATENCIÓN: Se borrarán TODAS las jornadas, apuestas y comentarios. La clasificación quedará a 0.\n\nLos socios autorizados NO se borrarán.\n\n¿Seguro que quieres continuar?");
+      if (!ok1) return;
+      const palabra = prompt("Para confirmar, escribe exactamente la palabra: REINICIAR");
+      if (palabra !== "REINICIAR") {
+        alert("Reinicio cancelado.");
+        return;
+      }
+      try {
+        const jSnap = await getDocs(collection(db, "jornadas"));
+        for (const jDoc of jSnap.docs) {
+          const apSnap = await getDocs(collection(db, "jornadas", jDoc.id, "apuestas"));
+          for (const apDoc of apSnap.docs) {
+            await deleteDoc(doc(db, "jornadas", jDoc.id, "apuestas", apDoc.id));
+          }
+          const comSnap = await getDocs(collection(db, "jornadas", jDoc.id, "comentarios"));
+          for (const comDoc of comSnap.docs) {
+            await deleteDoc(doc(db, "jornadas", jDoc.id, "comentarios", comDoc.id));
+          }
+          await deleteDoc(doc(db, "jornadas", jDoc.id));
+        }
+        apuestasByJornada = {};
+        jornadasList = [];
+        renderAll();
+        alert("✅ Todo ha sido reiniciado a 0 correctamente.");
+      } catch (err) {
+        alert("Error al reiniciar: " + err.message);
+      }
     });
 
     function fmtFechaCorta(iso) {
