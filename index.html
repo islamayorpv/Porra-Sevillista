@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porra Sevillista - Isla Mayor</title>
+  <link rel="icon" href="logosevillista.jpg" />
+  <link rel="apple-touch-icon" href="logosevillista.jpg" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <style>
+    :root {
+      --primary: #c8102e;
+      --primary-dark: #990b22;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #16a34a;
+      --red: #dc2626;
+      --amber: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      background: #fff;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      opacity: 0.9;
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    nav.tabs {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    nav.tabs button {
+      flex: 1 0 auto;
+      background: none;
+      border: none;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    nav.tabs button.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    main {
+      max-width: 780px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      margin: 12px 0 6px;
+      color: #1f2937;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 60px auto;
+      text-align: center;
+      padding: 28px 20px;
+    }
+
+    .login-box img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #1f2937;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background: #fef2f2;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    .btn-danger {
+      background: var(--red);
+    }
+
+    .match-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .match-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto auto 1fr;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .match-row input[type="number"] {
+      width: 56px;
+      padding: 8px 4px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      border: 1.5px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .match-row .team-left {
+      text-align: right;
+      font-size: 0.92rem;
+    }
+
+    .match-row .team-right {
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .status-open {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-closed {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .alert {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+    }
+
+    .alert-info {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+
+    .alert-warn {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .alert-error {
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .bet-item {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+    }
+
+    .bet-item:last-child {
+      border-bottom: none;
+    }
+
+    .bet-score {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      background: #f3f4f6;
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .last-closed-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .last-closed-banner strong {
+      color: var(--primary-dark);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th, td {
+      padding: 9px 6px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    th {
+      background: #f9fafb;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: #4b5563;
+      letter-spacing: 0.02em;
+    }
+
+    td.col-name, th.col-name {
+      text-align: left;
+    }
+
+    .sub-bet {
+      display: block;
+      font-size: 0.74rem;
+      color: #4b5563;
+      margin-top: 2px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .delta-up {
+      color: var(--green);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .delta-down {
+      color: var(--red);
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .comment-form {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .comment-form input {
+      flex: 1;
+      padding: 9px 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .comment-item {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .comment-item:last-child {
+      border-bottom: none;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 3px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+
+    .shame-list {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+    }
+
+    .normas-list {
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+
+    .normas-list li {
+      margin-bottom: 8px;
+    }
+
+    .mvp-tag {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    @media (max-width: 520px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .match-row input[type="number"] {
+        width: 48px;
+      }
+      th, td {
+        padding: 7px 4px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE LOGIN -->
+  <div id="login-screen" class="card login-box">
+    <img src="logosevillista.jpg" alt="Escudo Peña Sevillista" onerror="this.style.display='none'" />
+    <h1 style="font-size:1.35rem; color:var(--primary); margin-bottom:4px;">Porra Sevillista</h1>
+    <p class="muted" style="margin-bottom:18px;">Peña Sevillista Isla Mayor</p>
+    <button id="btn-google-login" class="btn" style="width:100%;">Entrar con Google</button>
+    <p id="login-error" class="muted" style="color:var(--red); margin-top:12px;"></p>
+  </div>
+
+  <!-- PANTALLA NO AUTORIZADO -->
+  <div id="unauthorized-screen" class="card login-box hidden">
+    <img src="logosevillista.jpg" alt="Escudo Peña Sevillista" onerror="this.style.display='none'" />
+    <h2 style="color:var(--red); margin-bottom:8px;">Acceso restringido</h2>
+    <p class="muted" style="margin-bottom:14px;">
+      Tu correo (<strong id="unauth-email"></strong>) aún no está autorizado en la lista de socios de la Porra.
+      Avisa al administrador para que te dé de alta.
+    </p>
+    <button id="btn-unauth-logout" class="btn btn-secondary">Cerrar sesión</button>
+  </div>
+
+  <!-- APLICACIÓN PRINCIPAL -->
+  <div id="app-screen" class="hidden">
+    <header>
+      <div class="brand">
+        <img src="logosevillista.jpg" alt="Logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>Porra Sevillista - Isla Mayor</h1>
+          <p id="season-subtitle">Temporada 2026/2027</p>
+        </div>
+      </div>
+      <div class="user-pill">
+        <span id="header-user-name"></span>
+        <button id="btn-logout" class="btn-logout">Salir</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button data-tab="jornada" class="active">Jornada Actual</button>
+      <button data-tab="clasificacion">Clasificación</button>
+      <button data-tab="historial">Historial</button>
+      <button data-tab="normas">Normas</button>
+      <button data-tab="admin" id="tab-admin-btn" class="hidden">⚙️ Admin</button>
+    </nav>
+
+    <main>
+      <!-- PESTAÑA: JORNADA ACTUAL -->
+      <section id="tab-jornada">
+        <div id="jornada-container" class="card">
+          <p class="muted">Cargando jornada...</p>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: CLASIFICACIÓN -->
+      <section id="tab-clasificacion" class="hidden">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <div>
+              <h2 style="margin-bottom:2px;">🏆 Clasificación General</h2>
+              <p class="muted" id="clasif-subtitle">Actualizada en tiempo real</p>
+            </div>
+            <button id="btn-pdf-clasif" class="btn btn-sm btn-outline">📄 Descargar PDF</button>
+          </div>
+
+          <div id="pdf-clasif-area">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+              <img src="logosevillista.jpg" alt="Logo" style="width:36px; height:36px; border-radius:50%; object-fit:cover;" onerror="this.style.display='none'" />
+              <div>
+                <div style="font-weight:800; font-size:1rem; color:#111827;">Porra Sevillista — Isla Mayor</div>
+                <div style="font-size:0.75rem; color:#6b7280;" id="pdf-fecha"></div>
+              </div>
+            </div>
+
+            <div id="last-closed-banner" class="last-closed-banner hidden"></div>
+
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:52px;">#</th>
+                    <th class="col-name">Socio / Última apuesta</th>
+                    <th style="width:46px;" title="Aciertos exactos Sevilla FC">SFC</th>
+                    <th style="width:46px;" title="Aciertos exactos 2º partido">BET</th>
+                    <th style="width:52px;" title="Jornadas sin apostar">Faltas</th>
+                    <th style="width:64px;">Puntos</th>
+                  </tr>
+                </thead>
+                <tbody id="clasif-tbody"></tbody>
+              </table>
+            </div>
+
+            <p style="font-size:0.72rem; color:#6b7280; margin-top:10px; line-height:1.35;">
+              <strong>Puntuación:</strong> Pleno (ambos exactos): 5 pts · Exacto Sevilla FC: 3 pts · Exacto 2.º partido: 2 pts · Goles Sevilla (si falla exacto): 1 pt · Goles de otro equipo (si falla exacto): 0,5 pts · Sin apostar: -1 pt.<br />
+              <strong>Desempate:</strong> 1) Exactos totales · 2) Exactos SFC · 3) Goles SFC acertados · 4) Otros goles acertados · 5) Menos faltas · 6) Sorteo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: HISTORIAL -->
+      <section id="tab-historial" class="hidden">
+        <div id="historial-container" class="card">
+          <h2>📜 Historial de Jornadas</h2>
+          <p class="muted">Cargando...</p>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: NORMAS -->
+      <section id="tab-normas" class="hidden">
+        <div class="card">
+          <h2>📋 Normas de la Porra Sevillista</h2>
+          <ul class="normas-list" style="margin-top:8px;">
+            <li><strong>Dos partidos por jornada:</strong> Siempre el partido del Sevilla FC y un segundo partido (Betis o comodín designado por la administración).</li>
+            <li><strong>Pleno (ambos resultados exactos):</strong> <strong>5 puntos</strong> totales.</li>
+            <li><strong>Si no hay pleno</strong>, se suma el resultado de cada partido por separado (sin sumar goles de un partido ya acertado exacto):
+              <ul style="margin-top:4px; padding-left:18px;">
+                <li><strong>Partido Sevilla FC:</strong> Exacto = <strong>3 pts</strong>. Si no aciertas el exacto: <strong>+1 pt</strong> por goles del Sevilla FC, o <strong>+0,5 pts</strong> por goles del rival.</li>
+                <li><strong>2.º Partido (Betis/Comodín):</strong> Exacto = <strong>2 pts</strong>. Si no aciertas el exacto: <strong>+0,5 pts</strong> por goles de cualquiera de los dos equipos.</li>
+              </ul>
+            </li>
+            <li><strong>No repetir resultados:</strong> No puede haber dos socios con exactamente la misma combinación en la misma jornada. Si un socio cambia su apuesta antes del cierre, su combinación anterior queda libre automáticamente.</li>
+            <li><strong>Bloqueo de repetición propia:</strong> Cada socio no puede repetir su misma combinación de las dos últimas jornadas anteriores.</li>
+            <li><strong>Faltas sin apostar:</strong> Quien no haya apostado al cerrarse la jornada recibe <strong>-1 punto</strong>.</li>
+            <li><strong>Criterios de desempate (en orden):</strong>
+              1) Más resultados exactos totales (SFC + 2.º partido) ·
+              2) Más resultados exactos del Sevilla FC ·
+              3) Más veces acertados los goles del Sevilla FC ·
+              4) Más veces acertados los goles de otros equipos ·
+              5) Menos faltas sin apostar ·
+              6) Sorteo.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- PESTAÑA: ADMIN -->
+      <section id="tab-admin" class="hidden">
+        <div class="card">
+          <h2>⚙️ Panel de Administración</h2>
+          <p class="muted" style="margin-bottom:12px;">Crea o edita jornadas, introduce los marcadores reales y gestiona los correos autorizados.</p>
+
+          <h3>1. Nueva / Editar Jornada</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre (ej: Jornada 17)</label>
+              <input id="adm-nombre" placeholder="Jornada 17" />
+            </div>
+            <div class="form-group">
+              <label>Fecha/hora cierre (opcional)</label>
+              <input id="adm-cierre" type="datetime-local" />
+            </div>
+            <div class="form-group">
+              <label>Local P1 (Sevilla FC)</label>
+              <input id="adm-p1l" placeholder="Sevilla FC" />
+            </div>
+            <div class="form-group">
+              <label>Visitante P1</label>
+              <input id="adm-p1v" placeholder="Rival" />
+            </div>
+            <div class="form-group">
+              <label>Local P2 (Betis / Comodín)</label>
+              <input id="adm-p2l" placeholder="Real Betis" />
+            </div>
+            <div class="form-group">
+              <label>Visitante P2</label>
+              <input id="adm-p2v" placeholder="Rival" />
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="btn-crear-jornada" class="btn btn-sm">Crear Jornada Abierta</button>
+          </div>
+
+          <h3 style="margin-top:18px;">2. Jornadas Existentes</h3>
+          <div id="adm-jornadas-list"></div>
+
+          <h3 style="margin-top:18px;">3. Socios Autorizados (un correo por línea)</h3>
+          <div class="form-group">
+            <textarea id="adm-autorizados" rows="6" placeholder="correo1@gmail.com&#10;correo2@gmail.com"></textarea>
+          </div>
+          <button id="btn-guardar-autorizados" class="btn btn-sm btn-secondary" style="margin-top:6px;">Guardar Lista de Autorizados</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Configuración del proyecto Firebase pc-sevillista-isla-mayor
+    const firebaseConfig = {
+      apiKey: "AIzaSyDofcwOZFOdV6hbgnYkWJqfEqrsoNM_Z-I",
+      authDomain: "pc-sevillista-isla-mayor.firebaseapp.com",
+      projectId: "pc-sevillista-isla-mayor",
+      storageBucket: "pc-sevillista-isla-mayor.firebasestorage.app",
+      messagingSenderId: "867961821690",
+      appId: "1:867961821690:web:3fc77c7197610445b0ec43"
+    };
+
+    const ADMIN_MASTER_EMAIL = "jacoro33@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let currentUser = null;
+    let isAdminUser = false;
+    let authorizedEmails = [];
+    let adminEmails = [ADMIN_MASTER_EMAIL];
+    let usersMap = {};
+    let jornadasList = [];
+    let apuestasByJornada = {};
+    let unsubComments = null;
+
+    // --- UTILIDADES ---
+    const el = (id) => document.getElementById(id);
+    const fmtPts = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(".", ","));
+    const normEmail = (e) => (e || "").trim().toLowerCase();
+
+    function comboKey(b) {
+      return `${b.p1l}-${b.p1v}|${b.p2l}-${b.p2v}`;
+    }
+
+    function isSevillaTeam(name) {
+      return (name || "").toLowerCase().includes("sevilla");
+    }
+
+    /**
+     * Calcula la puntuación de una jornada según el sistema definitivo:
+     * - Pleno (ambos exactos): 5 pts cerrados
+     * - Si NO hay pleno, se evalúa cada partido por separado (sin sumar goles de un partido ya exacto):
+     *   · Partido 1 (Sevilla FC): Exacto = 3 pts. Si falla exacto: +1 gol SFC, o +0,5 gol rival.
+     *   · Partido 2 (Betis/Comodín): Exacto = 2 pts. Si falla exacto: +0,5 gol de cualquiera de los dos equipos.
+     */
+    function calcularPuntosJornada(apuesta, j) {
+      if (!apuesta) {
+        return {
+          puntos: -1,
+          exactoP1: 0,
+          exactoP2: 0,
+          golesSFC: 0,
+          otrosGoles: 0,
+          falta: 1,
+          pleno: 0,
+          detalle: "Sin apostar"
+        };
+      }
+
+      const r1l = Number(j.resP1L), r1v = Number(j.resP1V);
+      const r2l = Number(j.resP2L), r2v = Number(j.resP2V);
+      const a1l = Number(apuesta.p1l), a1v = Number(apuesta.p1v);
+      const a2l = Number(apuesta.p2l), a2v = Number(apuesta.p2v);
+
+      const ex1 = (a1l === r1l && a1v === r1v);
+      const ex2 = (a2l === r2l && a2v === r2v);
+
+      // Conteo interno de goles para los criterios de desempate
+      const sfcIsLocal = isSevillaTeam(j.p1Local);
+      let gSFC = 0;
+      let gOtros = 0;
+      if (sfcIsLocal) {
+        if (a1l === r1l) gSFC++;
+        if (a1v === r1v) gOtros++;
+      } else {
+        if (a1v === r1v) gSFC++;
+        if (a1l === r1l) gOtros++;
+      }
+      if (a2l === r2l) gOtros++;
+      if (a2v === r2v) gOtros++;
+
+      if (ex1 && ex2) {
+        return {
+          puntos: 5,
+          exactoP1: 1,
+          exactoP2: 1,
+          golesSFC: gSFC,
+          otrosGoles: gOtros,
+          falta: 0,
+          pleno: 1,
+          detalle: "PLENO (ambos exactos)"
+        };
+      }
+
+      let pts = 0;
+      const partes = [];
+
+      // Partido 1 (Sevilla FC)
+      if (ex1) {
+        pts += 3;
+        partes.push("Exacto SFC (+3)");
+      } else {
+        const hitSFC = sfcIsLocal ? (a1l === r1l) : (a1v === r1v);
+        const hitRival = sfcIsLocal ? (a1v === r1v) : (a1l === r1l);
+        if (hitSFC) {
+          pts += 1;
+          partes.push("Goles SFC (+1)");
+        } else if (hitRival) {
+          pts += 0.5;
+          partes.push("Goles rival P1 (+0,5)");
+        }
+      }
+
+      // Partido 2 (Betis / Comodín)
+      if (ex2) {
+        pts += 2;
+        partes.push("Exacto P2 (+2)");
+      } else if (a2l === r2l || a2v === r2v) {
+        pts += 0.5;
+        partes.push("Goles P2 (+0,5)");
+      }
+
+      return {
+        puntos: pts,
+        exactoP1: ex1 ? 1 : 0,
+        exactoP2: ex2 ? 1 : 0,
+        golesSFC: gSFC,
+        otrosGoles: gOtros,
+        falta: 0,
+        pleno: 0,
+        detalle: partes.length ? partes.join(" + ") : "Sin aciertos"
+      };
+    }
+
+    function ordenarClasificacion(lista) {
+      return [...lista].sort((a, b) => {
+        if (b.puntos !== a.puntos) return b.puntos - a.puntos;
+        const exTotA = a.exactoP1 + a.exactoP2;
+        const exTotB = b.exactoP1 + b.exactoP2;
+        if (exTotB !== exTotA) return exTotB - exTotA;           // 1) Exactos totales
+        if (b.exactoP1 !== a.exactoP1) return b.exactoP1 - a.exactoP1; // 2) Exactos SFC
+        if (b.golesSFC !== a.golesSFC) return b.golesSFC - a.golesSFC; // 3) Goles SFC
+        if (b.otrosGoles !== a.otrosGoles) return b.otrosGoles - a.otrosGoles; // 4) Otros goles
+        if (a.faltas !== b.faltas) return a.faltas - b.faltas;   // 5) Menos faltas
+        return a.nombre.localeCompare(b.nombre, "es");           // 6) Empate (orden alfabético / sorteo)
+      });
+    }
+
+    // --- NAVEGACIÓN ---
+    document.querySelectorAll("nav.tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav.tabs button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["jornada", "clasificacion", "historial", "normas", "admin"].forEach((t) => {
+          el(`tab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+      });
+    });
+
+    // --- AUTENTICACIÓN ---
+    el("btn-google-login").addEventListener("click", async () => {
+      el("login-error").textContent = "";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        el("login-error").textContent = "Error al iniciar sesión: " + err.message;
+      }
+    });
+
+    el("btn-logout").addEventListener("click", () => signOut(auth));
+    el("btn-unauth-logout").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (!user) {
+        el("login-screen").classList.remove("hidden");
+        el("unauthorized-screen").classList.add("hidden");
+        el("app-screen").classList.add("hidden");
+        return;
+      }
+
+      const email = normEmail(user.email);
+      try {
+        const [admSnap, autSnap] = await Promise.all([
+          getDoc(doc(db, "config", "admins")),
+          getDoc(doc(db, "config", "autorizados"))
+        ]);
+
+        adminEmails = admSnap.exists() ? (admSnap.data().emails || []).map(normEmail) : [];
+        if (!adminEmails.includes(ADMIN_MASTER_EMAIL)) adminEmails.push(ADMIN_MASTER_EMAIL);
+
+        authorizedEmails = autSnap.exists() ? (autSnap.data().emails || []).map(normEmail) : [];
+        isAdminUser = adminEmails.includes(email);
+
+        if (!isAdminUser && !authorizedEmails.includes(email)) {
+          el("unauth-email").textContent = user.email;
+          el("login-screen").classList.add("hidden");
+          el("app-screen").classList.add("hidden");
+          el("unauthorized-screen").classList.remove("hidden");
+          return;
+        }
+
+        // Registrar/actualizar perfil del socio
+        await setDoc(doc(db, "usuarios", user.uid), {
+          uid: user.uid,
+          email: email,
+          nombre: user.displayName || email.split("@")[0],
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+
+        el("header-user-name").textContent = (user.displayName || email).split(" ")[0];
+        el("tab-admin-btn").classList.toggle("hidden", !isAdminUser);
+        el("login-screen").classList.add("hidden");
+        el("unauthorized-screen").classList.add("hidden");
+        el("app-screen").classList.remove("hidden");
+
+        iniciarEscuchas();
+      } catch (err) {
+        el("login-error").textContent = "Error verificando acceso: " + err.message;
+      }
+    });
+
+    async function iniciarEscuchas() {
+      // Usuarios
+      onSnapshot(collection(db, "usuarios"), (snap) => {
+        usersMap = {};
+        snap.forEach((d) => {
+          usersMap[d.id] = d.data();
+        });
+        renderAll();
+      });
+
+      // Jornadas
+      const qJ = query(collection(db, "jornadas"), orderBy("createdAt", "desc"));
+      onSnapshot(qJ, async (snap) => {
+        jornadasList = [];
+        snap.forEach((d) => jornadasList.push({ id: d.id, ...d.data() }));
+
+        // Cargar apuestas de cada jornada
+        await Promise.all(
+          jornadasList.map(async (j) => {
+            const apSnap = await getDocs(collection(db, "jornadas", j.id, "apuestas"));
+            const map = {};
+            apSnap.forEach((ad) => { map[ad.id] = ad.data(); });
+            apuestasByJornada[j.id] = map;
+          })
+        );
+        renderAll();
+      });
+
+      if (isAdminUser) {
+        el("adm-autorizados").value = authorizedEmails.join("\n");
+      }
+    }
+
+    function renderAll() {
+      renderJornadaActual();
+      renderClasificacion();
+      renderHistorial();
+      if (isAdminUser) renderAdminJornadas();
+    }
+
+    // --- JORNADA ACTUAL ---
+    function renderJornadaActual() {
+      const container = el("jornada-container");
+      const j = jornadasList.find((x) => !x.cerrada) || jornadasList[0];
+
+      if (!j) {
+        container.innerHTML = `<h2>Jornada Actual</h2><p class="muted">No hay ninguna jornada creada todavía.</p>`;
+        return;
+      }
+
+      const apuestas = apuestasByJornada[j.id] || {};
+      const miApuesta = apuestas[currentUser.uid];
+      const abierta = !j.cerrada;
+
+      // Chivato público de pendientes
+      const apostadoresEmails = Object.values(apuestas).map((a) => normEmail(a.email || (usersMap[a.uid]?.email)));
+      const pendientes = Object.values(usersMap).filter((u) => !apostadoresEmails.includes(normEmail(u.email)));
+
+      let html = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+          <h2>${j.nombre || "Jornada"}</h2>
+          <span class="status-badge ${abierta ? "status-open" : "status-closed"}">
+            ${abierta ? "Abierta para apostar" : "Cerrada"}
+          </span>
+        </div>
+      `;
+
+      if (abierta) {
+        html += `
+          <div class="match-box">
+            <div class="match-label">Partido 1 — Sevilla FC</div>
+            <div class="match-row">
+              <div class="team-left">${j.p1Local}</div>
+              <input id="in-p1l" type="number" min="0" max="20" value="${miApuesta ? miApuesta.p1l : ""}" />
+              <span>-</span>
+              <input id="in-p1v" type="number" min="0" max="20" value="${miApuesta ? miApuesta.p1v : ""}" />
+              <div class="team-right">${j.p1Visitante}</div>
+            </div>
+          </div>
+          <div class="match-box">
+            <div class="match-label">Partido 2 — Betis / Comodín</div>
+            <div class="match-row">
+              <div class="team-left">${j.p2Local}</div>
+              <input id="in-p2l" type="number" min="0" max="20" value="${miApuesta ? miApuesta.p2l : ""}" />
+              <span>-</span>
+              <input id="in-p2v" type="number" min="0" max="20" value="${miApuesta ? miApuesta.p2v : ""}" />
+              <div class="team-right">${j.p2Visitante}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button id="btn-guardar-apuesta" class="btn">${miApuesta ? "Modificar mi pronóstico" : "Guardar pronóstico"}</button>
+            <span id="apuesta-msg" class="muted"></span>
+          </div>
+        `;
+      } else {
+        const resTxt = (j.resP1L !== undefined && j.resP1V !== undefined)
+          ? `Resultado oficial: <strong>${j.p1Local} ${j.resP1L}-${j.resP1V} ${j.p1Visitante}</strong> | <strong>${j.p2Local} ${j.resP2L}-${j.resP2V} ${j.p2Visitante}</strong>`
+          : "Jornada cerrada esperando marcadores oficiales.";
+        html += `<div class="alert alert-info">${resTxt}</div>`;
+      }
+
+      // Lista de apuestas registradas
+      html += `<h3 style="margin-top:16px;">Apuestas registradas (${Object.keys(apuestas).length})</h3>`;
+      const entries = Object.entries(apuestas);
+      if (!entries.length) {
+        html += `<p class="muted">Aún no ha apostado nadie.</p>`;
+      } else {
+        entries.forEach(([uid, a]) => {
+          const nombre = a.nombre || usersMap[uid]?.nombre || "Socio";
+          html += `
+            <div class="bet-item">
+              <span><strong>${nombre}</strong></span>
+              <span class="bet-score">${j.p1Local} ${a.p1l}-${a.p1v} ${j.p1Visitante} &nbsp;|&nbsp; ${j.p2Local} ${a.p2l}-${a.p2v} ${j.p2Visitante}</span>
+            </div>
+          `;
+        });
+      }
+
+      // Chivato público
+      if (abierta && pendientes.length) {
+        html += `
+          <div class="shame-list">
+            <strong>👀 Aún faltan por apostar (${pendientes.length}):</strong>
+            ${pendientes.map((u) => u.nombre).join(", ")}
+          </div>
+        `;
+      }
+
+      // Muro de comentarios (Pique sano)
+      html += `
+        <h3 style="margin-top:18px;">💬 Muro de la Jornada (Pique sano)</h3>
+        <p class="muted">Comenta la jornada con los compañeros de la Peña.</p>
+        <div class="comment-form">
+          <input id="input-comentario" maxlength="200" placeholder="Escribe un comentario corto..." />
+          <button id="btn-enviar-comentario" class="btn btn-sm">Enviar</button>
+        </div>
+        <div id="comentarios-list"><p class="muted">Cargando comentarios...</p></div>
+      `;
+
+      container.innerHTML = html;
+
+      if (abierta) {
+        el("btn-guardar-apuesta").addEventListener("click", () => guardarApuesta(j));
+      }
+      el("btn-enviar-comentario").addEventListener("click", () => enviarComentario(j.id));
+      escucharComentarios(j.id);
+    }
+
+    async function guardarApuesta(j) {
+      const p1l = el("in-p1l").value;
+      const p1v = el("in-p1v").value;
+      const p2l = el("in-p2l").value;
+      const p2v = el("in-p2v").value;
+      const msg = el("apuesta-msg");
+
+      if (p1l === "" || p1v === "" || p2l === "" || p2v === "") {
+        msg.style.color = "var(--red)";
+        msg.textContent = "Rellena los 4 goles antes de guardar.";
+        return;
+      }
+
+      const nueva = {
+        uid: currentUser.uid,
+        email: normEmail(currentUser.email),
+        nombre: currentUser.displayName || currentUser.email.split("@")[0],
+        p1l: Number(p1l),
+        p1v: Number(p1v),
+        p2l: Number(p2l),
+        p2v: Number(p2v),
+        updatedAt: serverTimestamp()
+      };
+      const key = comboKey(nueva);
+
+      // Comprobar que no lo tenga otro socio (si yo lo tenía antes y lo cambio, queda libre)
+      const apuestas = apuestasByJornada[j.id] || {};
+      for (const [uid, a] of Object.entries(apuestas)) {
+        if (uid !== currentUser.uid && comboKey(a) === key) {
+          msg.style.color = "var(--red)";
+          msg.textContent = `Combinación ya elegida por ${a.nombre || "otro socio"}.`;
+          return;
+        }
+      }
+
+      // Comprobar bloqueo de las 2 últimas jornadas anteriores
+      const idx = jornadasList.findIndex((x) => x.id === j.id);
+      const prevJornadas = jornadasList.slice(idx + 1, idx + 3);
+      for (const pj of prevJornadas) {
+        const miPrev = (apuestasByJornada[pj.id] || {})[currentUser.uid];
+        if (miPrev && comboKey(miPrev) === key) {
+          msg.style.color = "var(--red)";
+          msg.textContent = `No puedes repetir tu resultado de ${pj.nombre}.`;
+          return;
+        }
+      }
+
+      try {
+        await setDoc(doc(db, "jornadas", j.id, "apuestas", currentUser.uid), nueva);
+        apuestasByJornada[j.id] = { ...(apuestasByJornada[j.id] || {}), [currentUser.uid]: nueva };
+        msg.style.color = "var(--green)";
+        msg.textContent = "Pronóstico guardado.";
+        renderJornadaActual();
+      } catch (err) {
+        msg.style.color = "var(--red)";
+        msg.textContent = "Error: " + err.message;
+      }
+    }
+
+    function escucharComentarios(jornadaId) {
+      if (unsubComments) unsubComments();
+      const qC = query(collection(db, "jornadas", jornadaId, "comentarios"), orderBy("createdAt", "desc"));
+      unsubComments = onSnapshot(qC, (snap) => {
+        const box = el("comentarios-list");
+        if (!box) return;
+        if (snap.empty) {
+          box.innerHTML = `<p class="muted">Aún no hay comentarios en esta jornada. ¡Rompe el hielo!</p>`;
+          return;
+        }
+        let html = "";
+        snap.forEach((d) => {
+          const c = d.data();
+          const canDel = isAdminUser || c.uid === currentUser.uid;
+          html += `
+            <div class="comment-item">
+              <div>
+                <strong>${c.nombre || "Socio"}:</strong> ${c.texto}
+              </div>
+              ${canDel ? `<button class="btn btn-sm btn-danger" data-del-com="${d.id}" style="padding:2px 6px; font-size:0.7rem;">✕</button>` : ""}
+            </div>
+          `;
+        });
+        box.innerHTML = html;
+        box.querySelectorAll("[data-del-com]").forEach((b) => {
+          b.addEventListener("click", async () => {
+            await deleteDoc(doc(db, "jornadas", jornadaId, "comentarios", b.dataset.delCom));
+          });
+        });
+      });
+    }
+
+    async function enviarComentario(jornadaId) {
+      const inp = el("input-comentario");
+      const texto = (inp.value || "").trim();
+      if (!texto) return;
+      try {
+        await addDoc(collection(db, "jornadas", jornadaId, "comentarios"), {
+          uid: currentUser.uid,
+          nombre: currentUser.displayName || currentUser.email.split("@")[0],
+          texto,
+          createdAt: serverTimestamp()
+        });
+        inp.value = "";
+      } catch (err) {
+        alert("No se pudo enviar el comentario: " + err.message);
+      }
+    }
+
+    // --- CLASIFICACIÓN ---
+    function calcularTablaAcumulada(jornadasCerradas) {
+      const stats = {};
+      Object.values(usersMap).forEach((u) => {
+        stats[u.uid] = {
+          uid: u.uid,
+          nombre: u.nombre || u.email,
+          puntos: 0,
+          exactoP1: 0,
+          exactoP2: 0,
+          golesSFC: 0,
+          otrosGoles: 0,
+          faltas: 0,
+          ultimaTexto: ""
+        };
+      });
+
+      const ultima = jornadasCerradas[0];
+
+      jornadasCerradas.forEach((j) => {
+        const apuestas = apuestasByJornada[j.id] || {};
+        Object.keys(stats).forEach((uid) => {
+          const ap = apuestas[uid];
+          const res = calcularPuntosJornada(ap, j);
+          stats[uid].puntos += res.puntos;
+          stats[uid].exactoP1 += res.exactoP1;
+          stats[uid].exactoP2 += res.exactoP2;
+          stats[uid].golesSFC += res.golesSFC;
+          stats[uid].otrosGoles += res.otrosGoles;
+          stats[uid].faltas += res.falta;
+
+          if (ultima && j.id === ultima.id) {
+            if (ap) {
+              stats[uid].ultimaTexto = `${j.nombre}: ${ap.p1l}-${ap.p1v} | ${ap.p2l}-${ap.p2v} (${res.puntos >= 0 ? "+" : ""}${fmtPts(res.puntos)} pts)`;
+            } else {
+              stats[uid].ultimaTexto = `${j.nombre}: Sin apostar (-1 pt)`;
+            }
+          }
+        });
+      });
+
+      return ordenarClasificacion(Object.values(stats));
+    }
+
+    function renderClasificacion() {
+      const cerradas = jornadasList.filter((j) => j.cerrada && j.resP1L !== undefined && j.resP1V !== undefined && j.resP2L !== undefined && j.resP2V !== undefined);
+      const tbody = el("clasif-tbody");
+      const banner = el("last-closed-banner");
+      el("pdf-fecha").textContent = `Actualizado el ${new Date().toLocaleDateString("es-ES")}`;
+
+      if (!cerradas.length) {
+        banner.classList.add("hidden");
+        tbody.innerHTML = `<tr><td colspan="6" class="muted" style="padding:18px;">Aún no hay jornadas cerradas con resultados oficiales.</td></tr>`;
+        return;
+      }
+
+      const ultima = cerradas[0];
+      banner.classList.remove("hidden");
+      banner.innerHTML = `
+        <strong>Última jornada cerrada (${ultima.nombre}):</strong><br />
+        ${ultima.p1Local} <strong>${ultima.resP1L}-${ultima.resP1V}</strong> ${ultima.p1Visitante}
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        ${ultima.p2Local} <strong>${ultima.resP2L}-${ultima.resP2V}</strong> ${ultima.p2Visitante}
+      `;
+
+      const tablaActual = calcularTablaAcumulada(cerradas);
+      const tablaAnterior = cerradas.length > 1 ? calcularTablaAcumulada(cerradas.slice(1)) : [];
+      const posAnt = {};
+      tablaAnterior.forEach((r, idx) => { posAnt[r.uid] = idx; });
+
+      const medallas = ["🥇", "🥈", "🥉"];
+      tbody.innerHTML = tablaActual.map((r, i) => {
+        let deltaHtml = "";
+        if (posAnt[r.uid] !== undefined) {
+          const diff = posAnt[r.uid] - i;
+          if (diff > 0) deltaHtml = `<span class="delta-up">▲${diff}</span>`;
+          else if (diff < 0) deltaHtml = `<span class="delta-down">▼${Math.abs(diff)}</span>`;
+        }
+        const posLabel = i < 3 ? medallas[i] : String(i + 1);
+        return `
+          <tr>
+            <td><strong>${posLabel}</strong> ${deltaHtml}</td>
+            <td class="col-name">
+              <strong>${r.nombre}</strong>
+              <span class="sub-bet">${r.ultimaTexto}</span>
+            </td>
+            <td>${r.exactoP1}</td>
+            <td>${r.exactoP2}</td>
+            <td>${r.faltas}</td>
+            <td><strong>${fmtPts(r.puntos)}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    el("btn-pdf-clasif").addEventListener("click", () => {
+      const area = el("pdf-clasif-area");
+      html2pdf().set({
+        margin: 8,
+        filename: "clasificacion_porra_sevillista.pdf",
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+      }).from(area).save();
+    });
+
+    // --- HISTORIAL ---
+    function renderHistorial() {
+      const box = el("historial-container");
+      const cerradas = jornadasList.filter((j) => j.cerrada && j.resP1L !== undefined && j.resP2L !== undefined);
+      if (!cerradas.length) {
+        box.innerHTML = `<h2>📜 Historial de Jornadas</h2><p class="muted">Aún no hay jornadas cerradas.</p>`;
+        return;
+      }
+
+      let html = `<h2>📜 Historial de Jornadas</h2>`;
+      cerradas.forEach((j) => {
+        const apuestas = apuestasByJornada[j.id] || {};
+        const filas = Object.values(usersMap).map((u) => {
+          const ap = apuestas[u.uid];
+          const res = calcularPuntosJornada(ap, j);
+          return { nombre: u.nombre, ap, ...res };
+        }).sort((a, b) => b.puntos - a.puntos);
+
+        const maxPts = filas.length ? filas[0].puntos : -99;
+
+        html += `
+          <div style="border:1px solid var(--border); border-radius:10px; padding:12px; margin-top:12px;">
+            <div style="font-weight:800; color:var(--primary); margin-bottom:4px;">${j.nombre}</div>
+            <div style="font-size:0.84rem; margin-bottom:8px;">
+              <strong>${j.p1Local} ${j.resP1L}-${j.resP1V} ${j.p1Visitante}</strong> &nbsp;|&nbsp;
+              <strong>${j.p2Local} ${j.resP2L}-${j.resP2V} ${j.p2Visitante}</strong>
+            </div>
+            ${filas.map((f) => {
+              const isMvp = f.puntos === maxPts && f.puntos > 0;
+              const betTxt = f.ap ? `${f.ap.p1l}-${f.ap.p1v} | ${f.ap.p2l}-${f.ap.p2v}` : "Sin apostar";
+              return `
+                <div class="bet-item">
+                  <span><strong>${f.nombre}</strong> ${isMvp ? `<span class="mvp-tag">⭐ MVP</span>` : ""}</span>
+                  <span>
+                    <span class="bet-score">${betTxt}</span>
+                    <strong style="margin-left:6px;">${f.puntos >= 0 ? "+" : ""}${fmtPts(f.puntos)} pts</strong>
+                    <span class="muted">(${f.detalle})</span>
+                  </span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      });
+      box.innerHTML = html;
+    }
+
+    // --- ADMIN ---
+    el("btn-crear-jornada").addEventListener("click", async () => {
+      const nombre = el("adm-nombre").value.trim();
+      const p1Local = el("adm-p1l").value.trim() || "Sevilla FC";
+      const p1Visitante = el("adm-p1v").value.trim();
+      const p2Local = el("adm-p2l").value.trim() || "Real Betis";
+      const p2Visitante = el("adm-p2v").value.trim();
+      if (!nombre || !p1Visitante || !p2Visitante) {
+        alert("Completa el nombre de la jornada y los rivales.");
+        return;
+      }
+      await addDoc(collection(db, "jornadas"), {
+        nombre,
+        p1Local,
+        p1Visitante,
+        p2Local,
+        p2Visitante,
+        cierre: el("adm-cierre").value || "",
+        cerrada: false,
+        createdAt: serverTimestamp()
+      });
+      el("adm-nombre").value = "";
+      el("adm-p1v").value = "";
+      el("adm-p2v").value = "";
+      alert("Jornada creada y abierta.");
+    });
+
+    el("btn-guardar-autorizados").addEventListener("click", async () => {
+      const raw = el("adm-autorizados").value.split(/\r?\n/).map(normEmail).filter(Boolean);
+      const unique = [...new Set(raw)];
+      await setDoc(doc(db, "config", "autorizados"), { emails: unique }, { merge: true });
+      authorizedEmails = unique;
+      alert(`Lista guardada (${unique.length} socios autorizados).`);
+    });
+
+    function renderAdminJornadas() {
+      const box = el("adm-jornadas-list");
+      if (!jornadasList.length) {
+        box.innerHTML = `<p class="muted">Sin jornadas creadas.</p>`;
+        return;
+      }
+      box.innerHTML = jornadasList.map((j) => `
+        <div style="border:1px solid var(--border); border-radius:8px; padding:10px; margin-bottom:8px; font-size:0.84rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <strong>${j.nombre} (${j.p1Local} vs ${j.p1Visitante} | ${j.p2Local} vs ${j.p2Visitante})</strong>
+            <span class="status-badge ${j.cerrada ? "status-closed" : "status-open"}">${j.cerrada ? "Cerrada" : "Abierta"}</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <input type="number" min="0" style="width:46px; padding:4px;" id="r1l-${j.id}" placeholder="L1" value="${j.resP1L ?? ""}" />
+            <input type="number" min="0" style="width:46px; padding:4px;" id="r1v-${j.id}" placeholder="V1" value="${j.resP1V ?? ""}" />
+            <span>|</span>
+            <input type="number" min="0" style="width:46px; padding:4px;" id="r2l-${j.id}" placeholder="L2" value="${j.resP2L ?? ""}" />
+            <input type="number" min="0" style="width:46px; padding:4px;" id="r2v-${j.id}" placeholder="V2" value="${j.resP2V ?? ""}" />
+            <button class="btn btn-sm" data-save-res="${j.id}">Guardar y Cerrar</button>
+            <button class="btn btn-sm btn-secondary" data-toggle-j="${j.id}">${j.cerrada ? "Reabrir" : "Cerrar"}</button>
+          </div>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-save-res]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.saveRes;
+          const r1l = el(`r1l-${id}`).value;
+          const r1v = el(`r1v-${id}`).value;
+          const r2l = el(`r2l-${id}`).value;
+          const r2v = el(`r2v-${id}`).value;
+          if (r1l === "" || r1v === "" || r2l === "" || r2v === "") {
+            alert("Introduce los 4 goles oficiales.");
+            return;
+          }
+          await updateDoc(doc(db, "jornadas", id), {
+            resP1L: Number(r1l),
+            resP1V: Number(r1v),
+            resP2L: Number(r2l),
+            resP2V: Number(r2v),
+            cerrada: true
+          });
+          alert("Resultados oficiales guardados y jornada cerrada.");
+        });
+      });
+
+      box.querySelectorAll("[data-toggle-j]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.toggleJ;
+          const j = jornadasList.find((x) => x.id === id);
+          await updateDoc(doc(db, "jornadas", id), { cerrada: !j.cerrada });
+        });
+      });
+    }
+  </script>
+</body>
+</html>
