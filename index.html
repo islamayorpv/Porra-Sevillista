@@ -593,12 +593,12 @@
         <div class="card">
           <h2>📋 Normas de la Porra Sevillista</h2>
           <ul class="normas-list" style="margin-top:8px;">
-            <li><strong>Dos partidos por jornada:</strong> Siempre el partido del Sevilla FC y un segundo partido (Betis o comodín designado por la administración).</li>
+            <li><strong>Dos partidos por jornada:</strong> Los dos partidos designados por la administración para cada jornada.</li>
             <li><strong>Pleno (ambos resultados exactos):</strong> <strong>5 puntos</strong> totales.</li>
             <li><strong>Si no hay pleno</strong>, se suma el resultado de cada partido por separado (sin sumar goles de un partido ya acertado exacto):
               <ul style="margin-top:4px; padding-left:18px;">
                 <li><strong>Partido Sevilla FC:</strong> Exacto = <strong>3 pts</strong>. Si no aciertas el exacto: <strong>+1 pt</strong> por goles del Sevilla FC, o <strong>+0,5 pts</strong> por goles del rival.</li>
-                <li><strong>2.º Partido (Betis/Comodín):</strong> Exacto = <strong>2 pts</strong>. Si no aciertas el exacto: <strong>+0,5 pts</strong> por goles de cualquiera de los dos equipos.</li>
+                <li><strong>2.º Partido:</strong> Exacto = <strong>2 pts</strong>. Si no aciertas el exacto: <strong>+0,5 pts</strong> por goles de cualquiera de los dos equipos.</li>
               </ul>
             </li>
             <li><strong>No repetir resultados:</strong> No puede haber dos socios con exactamente la misma combinación en la misma jornada. Si un socio cambia su apuesta antes del cierre, su combinación anterior queda libre automáticamente.</li>
@@ -630,24 +630,24 @@
               <input id="adm-nombre" placeholder="Jornada 18" />
             </div>
             <div class="form-group">
-              <label>Local P1 (Sevilla FC) *</label>
-              <input id="adm-p1l" placeholder="Sevilla FC" />
+              <label>Local P1 *</label>
+              <input id="adm-p1l" placeholder="Equipo local" />
             </div>
             <div class="form-group">
               <label>Visitante P1 *</label>
-              <input id="adm-p1v" placeholder="Rival" />
+              <input id="adm-p1v" placeholder="Equipo visitante" />
             </div>
             <div class="form-group" style="grid-column: 1 / -1;">
               <label>Fecha y hora Partido 1 *</label>
               <input id="adm-p1-fecha" type="datetime-local" />
             </div>
             <div class="form-group">
-              <label>Local P2 (Betis / Comodín) *</label>
-              <input id="adm-p2l" placeholder="Real Betis" />
+              <label>Local P2 *</label>
+              <input id="adm-p2l" placeholder="Equipo local" />
             </div>
             <div class="form-group">
               <label>Visitante P2 *</label>
-              <input id="adm-p2v" placeholder="Rival" />
+              <input id="adm-p2v" placeholder="Equipo visitante" />
             </div>
             <div class="form-group" style="grid-column: 1 / -1;">
               <label>Fecha y hora Partido 2 *</label>
@@ -1014,7 +1014,7 @@
       if (abierta) {
         html += `
           <div class="match-box">
-            <div class="match-label">Partido 1 — Sevilla FC</div>
+            <div class="match-label">Partido 1</div>
             <div class="match-row">
               <div class="team-left">${j.p1Local}</div>
               <input id="in-p1l" type="number" min="0" max="20" value="${miApuesta ? miApuesta.p1l : ""}" />
@@ -1024,7 +1024,7 @@
             </div>
           </div>
           <div class="match-box">
-            <div class="match-label">Partido 2 — Betis / Comodín</div>
+            <div class="match-label">Partido 2</div>
             <div class="match-row">
               <div class="team-left">${j.p2Local}</div>
               <input id="in-p2l" type="number" min="0" max="20" value="${miApuesta ? miApuesta.p2l : ""}" />
